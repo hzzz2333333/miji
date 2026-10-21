@@ -1,0 +1,16 @@
+# Rust build output
+src-tauri/target/
+**/*.rs.bk
+
+# Packaged binary
+dist/
+
+# Logs
+*.log
+
+# Local databases / exports
+*.db
+*.db-shm
+*.db-wal
+
+src-tauri/gen/schemas/

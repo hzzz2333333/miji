@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>蜜记 · 桌面记账</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">🐝</div>
+        <div>
+          <div class="brand-name">蜜记</div>
+          <div class="brand-sub">local-first · v<span id="brand-ver">0.1.0</span></div>
+        </div>
+      </div>
+      <button class="ledger-switch" id="ledger-switch" type="button">
+        <span class="ledger-emoji" id="ledger-emoji">📒</span>
+        <span class="ledger-switch-text">
+          <span class="ledger-switch-name" id="ledger-name">日常账本</span>
+          <span class="ledger-switch-sub">当前项目</span>
+        </span>
+        <span class="ledger-switch-caret">▾</span>
+      </button>
+      <nav class="nav" id="nav">
+        <button class="nav-item active" data-view="overview"><span>📊</span>概览</button>
+        <button class="nav-item" data-view="transactions"><span>📒</span>流水</button>
+        <button class="nav-item" data-view="stats"><span>📈</span>统计</button>
+        <button class="nav-item" data-view="accounts"><span>💳</span>账户</button>
+        <button class="nav-item" data-view="settings"><span>⚙️</span>设置</button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="local-badge">🔒 数据只存在这台电脑</div>
+        <div class="ver">Tauri · WebView2 · SQLite</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="month-nav">
+          <button class="icon-btn" id="prev-month" title="上个月">‹</button>
+          <span id="month-label">—</span>
+          <button class="icon-btn" id="next-month" title="下个月">›</button>
+          <button class="ghost-btn" id="today-btn">回到本月</button>
+        </div>
+        <div class="top-actions">
+          <input class="search" id="search" placeholder="搜索备注或分类…" />
+          <button class="primary-btn" id="add-btn">＋ 记一笔</button>
+        </div>
+      </header>
+      <section class="view" id="view"></section>
+    </main>
+  </div>
+
+  <div class="modal-root" id="modal-root"></div>
+  <div class="toast-root" id="toast-root"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
